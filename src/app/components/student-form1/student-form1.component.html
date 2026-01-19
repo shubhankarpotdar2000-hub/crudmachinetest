@@ -1,0 +1,66 @@
+<form #studentForm="ngForm" (ngSubmit)="onstdAdd()" class="alert alert-success">
+    <div class="form-group alert alert-danger">
+        <label for="fname">fname<sup>*</sup></label>
+        <input type="text" class="form-control"
+        required
+        ngModel
+        name="fname"
+        #fname="ngModel"
+        >
+        <strong class="text-danger" *ngIf="fname.touched && fname.hasError('required')">
+            fname is a required field...
+        </strong>
+    </div>
+
+     <div class="form-group alert alert-danger">
+        <label for="lname">lname<sup>*</sup></label>
+        <input type="text" class="form-control"
+        required
+        ngModel
+        name="lname"
+        #lname="ngModel"
+        >
+        <strong class="text-danger" *ngIf="lname.touched && lname.hasError('required')">
+            lname is a required field...
+        </strong>
+    </div>
+
+     <div class="form-group alert alert-danger">
+        <label for="email">email<sup>*</sup></label>
+        <input type="text" class="form-control"
+        required
+        ngModel
+        name="email"
+        #email="ngModel"
+        >
+        <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+            email is a required field...
+        </strong>
+    </div>
+
+     <div class="form-group alert alert-danger">
+        <label for="contact">contact<sup>*</sup></label>
+        <input type="text" class="form-control"
+        required
+        ngModel
+        name="contact"
+        #contact="ngModel"
+        >
+        <strong class="text-danger" *ngIf="contact.touched && contact.hasError('required')">
+            contact is a required field...
+        </strong>
+    </div>
+
+    <div>
+        <button *ngIf="!isInEditMode"
+         mat-raised-button color="primary" class="w-100">
+            Add students
+        </button>
+        <button
+        (click)="onUpdate()"
+        *ngIf="isInEditMode"
+        mat-raised-button color="accent" class="w-100" type="button">
+            Update students
+        </button>
+    </div>
+</form>

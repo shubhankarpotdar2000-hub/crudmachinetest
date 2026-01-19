@@ -1,0 +1,53 @@
+
+<div class="row">
+    <div class="col-md-4" *ngFor="let movie of movieInfo"; trackby:trackById>
+        
+
+    <div class="card">
+        <figure class="movieCard">
+
+            <img [src]="'https://image.tmdb.org/t/p/w500/'+( movie.backdrop_path   || movie.poster_path)"
+                [alt]="movie.title || movie.original_title"
+                 [title]="movie.title || movie.original_title">
+
+
+            <figcaption>
+                <div class="titleInfo">
+                    <div class="row">
+                        <div class="col-10">
+                            <h2>{{movie.title || movie.original_title}}</h2>
+                        </div>
+                        <div class="col-2">
+                            <h4><span class="badge rounded-pill  {{movie.vote_average}}">
+                                   {{ movie.vote_average }}</span></h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview">
+                    <h5>{{movie.title}}</h5>
+                    <p>
+                        {{movie.overview}}
+                    </p>
+                </div>
+            </figcaption>
+        </figure>
+       
+    </div>
+     <div class="card-footer alert alert-info">
+            <div class="d-flex justify-content-between">
+                <button
+                (click)="onEditmovie(movie)"
+                mat-mini-fab color="primary">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                (click)="onRemovemovie(movie)"
+                mat-mini-fab color="accent">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

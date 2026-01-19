@@ -1,0 +1,18 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <app-todo-form1 
+            (emitAddtodo)="getAddtodoItem($event)"
+            [I]="Etodo"
+            (emitUpdate)="getUpdatetodo($event)"
+            ></app-todo-form1>
+        </div>
+        <div class="col-md-8">
+            <app-todo-list1
+            [todoInfo]="todosArr"
+            (emitremoveId)="getremovedId($event)"
+            (emiteditid)="geteditid($event)"
+            ></app-todo-list1>
+        </div>
+    </div>
+</div>

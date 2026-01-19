@@ -1,0 +1,19 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="offset-3 col-md-6">
+            <app-movie-form1
+            (emitaddmovie)="getaddmovei($event)"
+             [Editinfo]="EditMovie"
+             (emitupdatemovie)="getupdatem($event)"
+            ></app-movie-form1>
+        </div>
+
+    </div>
+    <div class="row">
+        <app-movie-list1
+        [movieInfo]="movieArr"
+        (emitremove)="getremovemovie($event)"
+        (emitEditm)="geteditmovei($event)"
+        ></app-movie-list1>
+    </div>
+</div>

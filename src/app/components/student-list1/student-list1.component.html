@@ -1,0 +1,38 @@
+<ng-container *ngIf="std.length > 0 ; else nostd" >
+    <table class="table table-bordered">
+    <thead>
+        <th>sr.no</th>
+        <th>full name</th>
+        <th>email</th>
+        <th>contact</th>
+        <th>edit</th>
+        <th>remove</th>
+    </thead>
+    <tbody>
+        <tr *ngFor="let st of std; let i = index;">
+            <td>{{i + 1}}</td>
+            <td>{{st.fname}} {{st.lname}}</td>
+            <td>{{st.email}}</td>
+            <td>{{st.contact}}</td>
+            <td>
+                <button
+                (click)="onstdEdit(st)"
+                mat-mini-fab color="primary">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </td>
+            <td>
+                <button 
+                (click)="onRemovestd(st)"
+                mat-mini-fab color="warn">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+
+        </tr>
+    </tbody>
+</table>
+</ng-container>
+<ng-template #nostd>
+    <p class="alert alert-danger">no students....</p>
+</ng-template>

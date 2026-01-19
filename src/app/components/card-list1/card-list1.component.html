@@ -1,0 +1,26 @@
+
+<div class="row">
+    <div class="col-12 col-md-6 col-lg-4 mb-4" *ngFor="let card of cardInfo; ">
+        <div class="card h-100 ">
+            <div class="card-header">
+                {{card.title}}
+            </div>
+            <div class="card-body">
+                {{card.body}}
+            </div>
+
+            <div class="card-footer d-flex justify-content-between">
+                <button 
+                (click)="onEdit(card)"
+                mat-mini-fab color="primary" class="mr-2">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button 
+                (click)="onremovecard(card)"
+                mat-mini-fab color="warn">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
